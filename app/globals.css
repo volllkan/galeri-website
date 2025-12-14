@@ -1,0 +1,107 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ========================= */
+/* 1. ROOT VARIABLES         */
+/* ========================= */
+:root {
+  --foreground-rgb: 15, 23, 42;
+  --background-start-rgb: 248, 250, 252;
+  --background-end-rgb: 255, 255, 255;
+
+  --primary-color: #e5982d;
+
+  --primary-glow: conic-gradient(
+    from 180deg at 50% 50%,
+    #e5982d33 0deg,
+    #e5982d55 55deg,
+    #e5982d33 120deg,
+    #e5982d22 160deg,
+    transparent 360deg
+  );
+}
+
+/* DARK MODE */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --foreground-rgb: 255, 255, 255;
+    --background-start-rgb: 15, 23, 42;
+    --background-end-rgb: 30, 41, 59;
+  }
+}
+
+/* ========================= */
+/* 2. GLOBAL BODY STYLES     */
+/* ========================= */
+body {
+  color: rgb(var(--foreground-rgb));
+  background: linear-gradient(
+    to bottom right,
+    rgb(var(--background-start-rgb)),
+    rgb(var(--background-end-rgb))
+  );
+  min-height: 100vh;
+}
+
+/* ========================= */
+/* 3. CUSTOM SCROLLBAR       */
+/* ========================= */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--primary-color);
+  border-radius: 4px;
+}
+
+/* ========================= */
+/* 4. ANIMATIONS             */
+/* ========================= */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+@keyframes fadeIn {
+  0% { opacity: 0; transform: translateY(10px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+.animate-fade-in {
+  animation: fadeIn 1s ease-in-out forwards;
+}
+
+/* ========================= */
+/* 5. CUSTOM COMPONENTS      */
+/* (Tüm @apply işlemleri
+   artık @layer içinde)       */
+/* ========================= */
+
+@layer components {
+  .btn-primary {
+    @apply bg-primary text-white px-6 py-3 rounded-full font-medium 
+           transition-all duration-300 hover:shadow-lg hover:shadow-primary/30 
+           hover:-translate-y-1;
+  }
+
+  .glass-card {
+    @apply bg-white/5 backdrop-blur-lg border border-white/10 
+           rounded-2xl p-6 shadow-xl hover:shadow-2xl 
+           transition-all duration-300;
+  }
+
+  .fade-in-up {
+    @apply opacity-0 translate-y-10 transition-all duration-700 ease-out;
+  }
+
+  .fade-in-up.animate {
+    @apply opacity-100 translate-y-0;
+  }
+}
